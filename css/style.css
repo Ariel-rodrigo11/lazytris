@@ -1,0 +1,287 @@
+/* ============================================================
+   VARIÁVEIS
+   ============================================================ */
+:root {
+    color-scheme: dark;
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --text-color: #ffffff;
+    --text-muted: #b4b8c3;
+    --panel-bg: rgba(255, 255, 255, 0.08);
+    --panel-border: rgba(255, 255, 255, 0.9);
+    --accent: #ffd700;
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+}
+
+/* ============================================================
+   RESET E BODY
+   ============================================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    line-height: 1.4;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--text-muted); font-size: 0.85em; }
+
+/* ============================================================
+   LAYOUT PRINCIPAL (3 COLUNAS)
+   ============================================================ */
+.main-layout {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.side-panel {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Se a tela for pequena, some com os painéis laterais para o jogo caber */
+@media (max-width: 850px) {
+    .main-layout {
+        flex-direction: column;
+    }
+    .side-panel {
+        width: 240px;
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.game-title {
+    font-family: var(--font-pixel);
+    font-size: 22px; 
+    color: var(--accent);
+    text-align: center;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 #000;
+    margin-bottom: 5px;
+}
+
+.game-layout {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.game-container {
+    position: relative;
+    display: flex;
+    gap: 15px;
+    background-color: #000;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.game-board {
+    width: 240px;
+    height: 480px;
+    border-radius: 6px;
+    background: #111;
+}
+
+/* ============================================================
+   PAINEL INTERNO DO JOGO
+   ============================================================ */
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 160px;
+}
+
+.panel {
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    background: var(--panel-bg);
+    padding: 10px;
+}
+
+.panel h3 {
+    margin-bottom: 6px;
+    text-align: center;
+    color: var(--accent);
+    font-size: 0.85rem;
+}
+
+.next-piece {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.next-canvas {
+    background: #111;
+    border-radius: 4px;
+}
+
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 2px;
+}
+
+.stat-line span:last-child { font-weight: bold; color: var(--accent); }
+
+.controls { font-size: 0.7rem; line-height: 1.3; }
+.control-line strong { color: #9ecbff; }
+
+/* ============================================================
+   RANKING E PLAYER (PAINÉIS EXTERNOS)
+   ============================================================ */
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.85rem;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.ranking-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ranking-list .rank { color: var(--accent); font-weight: bold; min-width: 20px; }
+.ranking-list .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ranking-list .score { color: var(--accent); font-weight: bold; }
+
+.user-panel { text-align: center; }
+.user-name { color: var(--accent); font-weight: bold; margin-bottom: 8px; font-size: 0.9rem; word-break: break-all; }
+
+.auth-guest, .auth-user {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+}
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+    font-size: 0.85rem;
+}
+
+.btn:hover { background-color: var(--primary-hover); }
+.btn.small { padding: 4px 10px; font-size: 0.75rem; }
+.btn.ghost { background: transparent; border-color: rgba(255, 255, 255, 0.3); }
+.btn.ghost:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ============================================================
+   OVERLAYS
+   ============================================================ */
+.game-over-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 10, 15, 0.95);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    z-index: 10;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    min-width: 200px;
+    display: none; /* Controlado via JS */
+}
+
+.game-over-overlay h2 { color: #d0d0e0; font-size: 1.4rem; margin-bottom: 10px; }
+
+.final-score-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.final-score-line span:last-child { color: var(--accent); font-weight: bold; }
+
+.auth-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.auth-card {
+    background: #1a1a22;
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+}
+
+.auth-card h2 { margin-bottom: 15px; color: var(--accent); font-size: 1.2rem;}
+
+#authForm { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+#authForm label { display: flex; flex-direction: column; text-align: left; font-size: 0.8rem; gap: 4px; }
+
+#authForm input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    padding: 6px;
+    color: #fff;
+    outline: none;
+}
+
+#authForm input:focus { border-color: var(--primary-color); }
+
+.auth-switch { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.8rem; margin-bottom: 15px; }
+.auth-error { color: #ff6b6b; font-size: 0.8rem; min-height: 1em; }

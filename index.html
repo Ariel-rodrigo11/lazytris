@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LazyTris</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="main-layout">
+        
+        <aside class="side-panel left-panel">
+            <div class="panel user-panel" id="userPanel">
+                <h3>Player</h3>
+                <div class="auth-guest" id="guestView">
+                    <p class="muted">Playing as guest</p>
+                    <button class="btn small" id="btnShowAuth">Login / Sign up</button>
+                </div>
+                <div class="auth-user hidden" id="userView">
+                    <p class="user-name" id="userName">—</p>
+                    <button class="btn small ghost" id="btnLogout">Logout</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="container">
+            <h1 class="game-title">LazyTris</h1>
+
+            <div class="game-layout">
+                <div class="game-container">
+                    <div class="board-wrapper" style="position: relative;">
+                        <canvas id="gamecanvas" class="game-board" width="240" height="480" tabindex="0"></canvas>
+                        
+                        <button id="startBtn" class="btn" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 20; font-size: 1.2rem; padding: 15px 30px; width: max-content; cursor: pointer;">START GAME</button>
+                    </div>
+
+                    <div class="info-panel">
+                        <div class="panel next-piece">
+                            <h3>Next piece</h3>
+                            <canvas id="nextcanvas" class="next-canvas" width="100" height="70"></canvas>
+                        </div>
+
+                        <div class="panel stats">
+                            <h3>Statistics</h3>
+                            <div class="stat-line">
+                                <span>Score:</span>
+                                <span id="score">0</span>
+                            </div>
+                            <div class="stat-line">
+                                <span>Level:</span>
+                                <span id="level">0</span>
+                            </div>
+                        </div>
+
+                        <div class="panel controls">
+                            <h3>Controls</h3>
+                            <div class="control-line"><strong>A/D or ←/→:</strong> Move</div>
+                            <div class="control-line"><strong>S or ↓:</strong> Soft drop</div>
+                            <div class="control-line"><strong>W or ↑:</strong> Rotate</div>
+                            <div class="control-line"><strong>Space:</strong> Hard drop</div>
+                            <div class="control-line"><strong>P:</strong> Pause</div>
+                        </div>
+                    </div>
+
+                    <div class="game-over-overlay" id="gameOver">
+                        <h2>Game Over!</h2>
+                        <div class="final-score-line">
+                            <span>Final Score</span>
+                            <span id="finalScore">0</span>
+                        </div>
+                        <button class="btn" onclick="restartGame()">Restart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="side-panel right-panel">
+            <div class="panel ranking-panel">
+                <h3>Top 10 Scores</h3>
+                <ol class="ranking-list" id="rankingList">
+                    <li class="muted">Loading...</li>
+                </ol>
+            </div>
+        </aside>
+
+    </div>
+
+    <div class="auth-overlay hidden" id="authOverlay">
+        <div class="auth-card">
+            <h2 id="authTitle">Login</h2>
+            <form id="authForm">
+                <label>
+                    Email
+                    <input type="email" id="authEmail" required autocomplete="email">
+                </label>
+                <label>
+                    Password
+                    <input type="password" id="authPassword" required minlength="6" autocomplete="current-password">
+                </label>
+                <button type="submit" class="btn" id="authSubmit">Login</button>
+            </form>
+            <div class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span>
+                <button class="btn ghost small" id="authSwitchBtn" type="button">Sign up</button>
+            </div>
+            <button class="btn ghost small" id="authClose" type="button">Close</button>
+            <p class="auth-error" id="authError"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>
